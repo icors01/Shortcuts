@@ -48,16 +48,6 @@ A local web application that allows you to create and use custom keyboard shortc
 - Configure any key combination (e.g., Ctrl+Alt+T for Twitch)
 - Shortcuts work when the page is open in any tab
 
-### Global Media Controls
-- **Ctrl + Shift + P**: Play/Pause media
-- **Ctrl + Shift + >**: Next track
-- **Ctrl + Shift + <**: Previous track
-
-## Default Presets
-
-- **Twitch**: Ctrl+Alt+T
-- **YouTube**: Ctrl+Alt+Y
-
 ## Technical Details
 
 - Pure HTML, CSS, and JavaScript (no dependencies)
