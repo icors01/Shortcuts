@@ -1,11 +1,11 @@
 # Browser Shortcuts Manager
 
-A local web application that allows you to create and use custom keyboard shortcuts to open and control your favorite streaming services like Twitch, YouTube, Netflix, and more.
+A local web application that allows you to create and use custom keyboard shortcuts to open and control your favorite streaming services like Twitch and YouTube.
 
 ## Features
 
 - 🎮 **Custom Keyboard Shortcuts**: Create personalized shortcuts to open any website
-- 🚀 **Quick Presets**: One-click addition of popular services (Twitch, YouTube, Netflix, Spotify)
+- 🚀 **Quick Presets**: One-click addition of Twitch and YouTube
 - ⏯️ **Media Controls**: Global keyboard shortcuts to control media playback
 - 💾 **Persistent Storage**: Your shortcuts are saved locally in your browser
 - 🎨 **Beautiful UI**: Modern, responsive design that works on any device
@@ -57,8 +57,6 @@ A local web application that allows you to create and use custom keyboard shortc
 
 - **Twitch**: Ctrl+Alt+T
 - **YouTube**: Ctrl+Alt+Y
-- **Netflix**: Ctrl+Alt+N
-- **Spotify Web**: Ctrl+Alt+S
 
 ## Technical Details
 
