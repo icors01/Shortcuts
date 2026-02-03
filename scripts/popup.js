@@ -85,9 +85,12 @@ function setupEventListeners() {
   });
   
   // Customize shortcuts button
-  document.getElementById('customizeShortcuts').addEventListener('click', () => {
-    chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
-  });
+  const customizeBtn = document.getElementById('customizeShortcuts');
+  if (customizeBtn) {
+    customizeBtn.addEventListener('click', () => {
+      chrome.runtime.openOptionsPage();
+    });
+  }
   
   // Refresh media tabs every 3 seconds
   setInterval(loadActiveMediaTabs, 3000);

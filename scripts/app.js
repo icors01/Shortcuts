@@ -5,7 +5,6 @@ class ShortcutsManager {
         this.shortcuts = this.loadShortcuts();
         this.recordingKey = false;
         this.currentKeys = new Set();
-        this.trackedWindows = new Map(); // Store references to opened windows
         this.init();
     }
 
@@ -13,8 +12,6 @@ class ShortcutsManager {
         this.renderShortcuts();
         this.setupEventListeners();
         this.setupKeyboardListener();
-        this.setupMediaControls();
-        this.startMediaDetection();
     }
 
     // Load shortcuts from localStorage
@@ -47,7 +44,12 @@ class ShortcutsManager {
 
     // Setup keyboard listener for shortcuts
     setupKeyboardListener() {
+        const keyStates = {};
+        
         document.addEventListener('keydown', (e) => {
+            // Track all key presses
+            keyStates[e.code] = true;
+            
             if (this.recordingKey) {
                 this.recordKeyPress(e);
                 return;
@@ -63,62 +65,9 @@ class ShortcutsManager {
             }
         });
 
-        document.addEventListener('keyup', () => {
-            this.currentKeys.clear();
+        document.addEventListener('keyup', (e) => {
+            keyStates[e.code] = false;
         });
-    }
-
-    // Setup media controls
-    setupMediaControls() {
-        document.addEventListener('keydown', (e) => {
-            // Global Play/Pause: Ctrl + Shift + P
-            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'p') {
-                e.preventDefault();
-                this.sendGlobalMediaCommand('playpause');
-            }
-        });
-    }
-
-    // Start detecting media in browser
-    startMediaDetection() {
-        // Check for media playing in the browser every 2 seconds
-        setInterval(() => {
-            this.detectPlayingMedia();
-        }, 2000);
-    }
-
-    // Detect if there's media playing
-    detectPlayingMedia() {
-        if ('mediaSession' in navigator && navigator.mediaSession.playbackState) {
-            // Update UI to show media is detected
-            this.updateMediaStatus();
-        }
-    }
-
-    // Send global media command (works for currently playing media)
-    sendGlobalMediaCommand(action) {
-        try {
-            // Use the spacebar to toggle play/pause (works on most video sites)
-            this.simulateMediaKey('MediaPlayPause');
-            this.showNotification(`⏯️ Toggled play/pause`);
-        } catch (error) {
-            this.showNotification(`⚠️ No active media found`);
-        }
-    }
-
-    // Simulate media key press
-    simulateMediaKey(key) {
-        // Try to trigger media keys
-        if ('mediaSession' in navigator) {
-            // This attempts to trigger the browser's media control
-            navigator.mediaSession.setActionHandler('play', () => {});
-            navigator.mediaSession.setActionHandler('pause', () => {});
-        }
-    }
-
-    // Update media status in UI
-    updateMediaStatus() {
-        // This could be expanded to show which services are currently playing
     }
 
     // Get key combination string
@@ -185,10 +134,20 @@ class ShortcutsManager {
         };
 
         this.shortcuts.push(shortcut);
-        this.saveShortcuts();twitch.tv', keyCombo: 'Ctrl+Alt+T', videoSelector: 'video' },
-            youtube: { name: 'YouTube', url: 'youtube.com', keyCombo: 'Ctrl+Alt+Y', videoSelector: 'video' },
-            netflix: { name: 'Netflix', url: 'netflix.com', keyCombo: 'Ctrl+Alt+N', videoSelector: 'video' },
-            spotify: { name: 'Spotify Web', url: 'open.spotify.com', keyCombo: 'Ctrl+Alt+S', videoSelector: 'video' }
+        this.saveShortcuts();
+        this.renderShortcuts();
+        this.showNotification(`${name} added!`);
+        document.getElementById('addShortcutForm').reset();
+        document.getElementById('shortcutKey').value = '';
+    }
+
+    // Add preset shortcut
+    addPreset(preset) {
+        const presets = {
+            twitch: { name: 'Twitch', url: 'twitch.tv', keyCombo: 'Ctrl+Alt+T' },
+            youtube: { name: 'YouTube', url: 'youtube.com', keyCombo: 'Ctrl+Alt+Y' },
+            netflix: { name: 'Netflix', url: 'netflix.com', keyCombo: 'Ctrl+Alt+N' },
+            spotify: { name: 'Spotify Web', url: 'open.spotify.com', keyCombo: 'Ctrl+Alt+S' }
         };
 
         const presetData = presets[preset];
@@ -216,84 +175,13 @@ class ShortcutsManager {
         this.showNotification(`${presetData.name} added!`);
     }
 
-    // Execute shortcut (control media for this service)
-    async executeShortcut(shortcut) {
-        try {
-            // Create a bookmarklet-style script to control the target tab
-            const script = `
-                javascript:(function(){
-                    const videos = document.querySelectorAll('video');
-                    const audios = document.querySelectorAll('audio');
-                    let toggled = false;
-                    
-                    [...videos, ...audios].forEach(media => {
-                        if (media.paused) {
-                            media.play();
-                        } else {
-                            media.pause();
-                        }
-                        toggled = true;
-                    });
-                    
-                    if (!toggled) {
-                        // Try clicking the play/pause button
-                        const buttons = document.querySelectorAll('[aria-label*="pause"], [aria-label*="play"], .ytp-play-button, [data-a-target="player-play-pause-button"]');
-                        if (buttons.length > 0) {
-                            buttons[0].click();
-                            toggled = true;
-                        }
-                    }
-                })();
-            `;
-            
-            this.showNotification(`📺 Copy this bookmarklet for ${shortcut.name}:\n\nCreate a bookmark, edit it, and paste this as the URL. Then you can use ${shortcut.keyCombo} to trigger it.`, 10000);
-            
-            // For now, show instructionservices tracked yet. Add one below!</p>';
-            return;
-        }
-
-        container.innerHTML = this.shortcuts.map(shortcut => `
-            <div class="shortcut-item" data-id="${shortcut.id}">
-                <div class="shortcut-info">
-                    <h3>${shortcut.name}</h3>
-                    <p class="url">Matches: ${shortcut.url}</p>
-                    <span class="key-badge">${shortcut.keyCombo}</span>
-                    <span class="action-badge">⏯️ Play/Pause</span>
-                </div>
-                <div class="shortcut-actions">
-                    <button class="btn-icon btn-test" onclick="manager.executeShortcut(${JSON.stringify(shortcut).replace(/"/g, '&quot;')})" title="Info">
-                        ℹument.createElement('div');
-        modal.className = 'modal';
-        modal.innerHTML = `
-            <div class="modal-content">
-                <h2>🎮 Control ${shortcut.name}</h2>
-                <p>To pause/play ${shortcut.name} with <strong>${shortcut.keyCombo}</strong>:</p>
-                <ol>
-                    <li>Open ${shortcut.name} (containing "${shortcut.url}") in a tab</li>
-                    <li>Start playing a video or audio</li>
-                    <li>Come back to this tab</li>
-                    <li>Press <strong>${shortcut.keyCombo}</strong></li>
-                </ol>
-                <p class="note-text"><strong>Note:</strong> Due to browser security, you'll need to switch to the tab manually or use the global shortcut <strong>Ctrl+Shift+P</strong> when focused on the media tab.</p>
-                <p class="note-text"><strong>Better Option:</strong> While on the ${shortcut.name} tab, press the spacebar (K for YouTube) to pause/play directly.</p>
-                <button class="btn btn-primary" onclick="this.closest('.modal').remove()">Got it!</button>
-            </div>
-        `;
-        document.body.appendChild(modal);
-        
-        setTimeout(() => modal.classList.add('show'), 10
-            ...presetData
-        };
-
-        this.shortcuts.push(shortcut);
-        this.saveShortcuts();
-        this.renderShortcuts();
-        this.showNotification(`${presetData.name} added!`);
-    }
-
     // Execute shortcut (open URL)
     executeShortcut(shortcut) {
-        window.open(shortcut.url, '_blank');
+        let url = shortcut.url;
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+            url = 'https://' + url;
+        }
+        window.open(url, '_blank');
         this.showNotification(`Opening ${shortcut.name}`);
     }
 
@@ -333,7 +221,8 @@ class ShortcutsManager {
         `).join('');
     }
 
-    // Show notification, duration = 3000) {
+    // Show notification
+    showNotification(message, duration = 3000) {
         const notification = document.createElement('div');
         notification.className = 'notification';
         notification.textContent = message;
@@ -346,8 +235,7 @@ class ShortcutsManager {
         setTimeout(() => {
             notification.classList.remove('show');
             setTimeout(() => notification.remove(), 300);
-        }, durationTimeout(() => notification.remove(), 300);
-        }, 2000);
+        }, duration);
     }
 }
 

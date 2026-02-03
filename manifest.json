@@ -15,30 +15,34 @@
     "http://*/*"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "scripts/background.js"
   },
   "content_scripts": [
     {
       "matches": [
         "*://*.twitch.tv/*",
-        "*://*.youtube.com/*"
+        "*://*.youtube.com/*",
+        "*://*.netflix.com/*",
+        "*://*.open.spotify.com/*",
+        "*://*.hulu.com/*",
+        "*://*.disneyplus.com/*"
       ],
-      "js": ["content.js"],
-      "run_at": "document_idle"
+      "js": ["scripts/content.js"],
+      "run_at": "document_start"
     }
   ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "BG1.png",
-      "48": "BG1.png",
-      "128": "BG1.png"
+      "16": "images/BG1.png",
+      "48": "images/BG1.png",
+      "128": "images/BG1.png"
     }
   },
   "icons": {
-    "16": "BG1.png",
-    "48": "BG1.png",
-    "128": "BG1.png"
+    "16": "images/BG1.png",
+    "48": "images/BG1.png",
+    "128": "images/BG1.png"
   },
   "commands": {
     "toggle-youtube": {

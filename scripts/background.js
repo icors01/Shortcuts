@@ -122,3 +122,36 @@ async function getActiveMediaTabs() {
 chrome.runtime.onInstalled.addListener(() => {
   console.log('Media Control Hub installed!');
 });
+
+// Inject content scripts into all matching tabs on extension load/update
+chrome.runtime.onStartup.addListener(injectContentScriptsIntoAllTabs);
+
+// Also inject when extension is updated
+chrome.runtime.onInstalled.addListener(() => {
+  injectContentScriptsIntoAllTabs();
+});
+
+// Inject content script into all matching tabs
+async function injectContentScriptsIntoAllTabs() {
+  const tabs = await chrome.tabs.query({});
+  const domains = ['youtube.com', 'twitch.tv', 'netflix.com', 'open.spotify.com', 'hulu.com', 'disneyplus.com'];
+  
+  for (const tab of tabs) {
+    if (tab.url) {
+      // Check if tab matches any streaming domain
+      const isStreamingTab = domains.some(domain => tab.url.includes(domain));
+      
+      if (isStreamingTab) {
+        try {
+          await chrome.scripting.executeScript({
+            target: { tabId: tab.id },
+            files: ['scripts/content.js']
+          });
+          console.log(`Injected content script into tab ${tab.id}: ${tab.title}`);
+        } catch (error) {
+          console.log(`Could not inject into tab ${tab.id}:`, error);
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,29 @@ A local web application that allows you to create and use custom keyboard shortc
 - 💾 **Persistent Storage**: Your shortcuts are saved locally in your browser
 - 🎨 **Beautiful UI**: Modern, responsive design that works on any device
 
+## Project Structure
+
+```
+📁 Shortcuts/
+├── 📄 index.html              # Main application page
+├── 📄 popup.html              # Browser extension popup
+├── 📄 manifest.json           # Extension configuration
+├── 📁 scripts/
+│   ├── app.js                 # Main application logic
+│   ├── background.js          # Background service worker
+│   ├── content.js             # Content script for injecting into web pages
+│   └── popup.js               # Popup script
+├── 📁 styles/
+│   ├── styles.css             # Main application styles
+│   └── popup-styles.css       # Popup styles
+├── 📁 images/
+│   └── BG1.png               # Logo and extension icon
+├── 📁 docs/
+│   └── INSTALLATION.md        # Installation instructions
+└── 📄 README.md               # This file
+
+```
+
 ## How to Use
 
 1. **Open the App**: Double-click `index.html` to open it in your browser
@@ -43,18 +66,11 @@ A local web application that allows you to create and use custom keyboard shortc
 - Uses localStorage for persistent data storage
 - Works completely offline once opened
 - No server or installation required
-
-## Tips
-
-- Keep the page open in a pinned tab for best experience
-- Shortcuts only work when the page is open in your browser
-- Use modifier keys (Ctrl, Alt, Shift) for shortcuts to avoid conflicts
-- Test your shortcuts with the play button before using them
-
-## Browser Compatibility
-
-Works in all modern browsers:
-- Chrome/Edge (recommended)
+- Organized file structure for better maintainability:
+  - `scripts/` - All JavaScript functionality
+  - `styles/` - CSS stylesheets
+  - `images/` - Image assets (icons and logos)
+  - `docs/` - Documentation files
 - Firefox
 - Safari
 - Opera
