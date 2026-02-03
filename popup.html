@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Control Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Metal+Mania&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <img src="BG1.png" alt="Logo" class="header-logo">
+                <div>
+                    <h1>Media Control</h1>
+                    <p class="version">v1.0</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="active-media">
+            <h2>Active Media Tabs</h2>
+            <div id="mediaTabsList" class="media-list">
+                <p class="loading">Scanning tabs...</p>
+            </div>
+        </section>
+
+
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-buttons">
+                <button class="btn" data-service="twitch.tv">Control Twitch</button>
+                <button class="btn" data-service="youtube.com">Control YouTube</button>
+            </div>
+        </section>
+
+        <section class="settings">
+            <h2>Settings</h2>
+            <div class="settings-content">
+                <button id="customizeShortcuts" class="btn-secondary">Customize Shortcuts</button>
+                <p class="info-text">
+                    Alt+1 for YouTube • Alt+2 for Twitch
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p class="footer-text">Keep this tab open for shortcuts to work</p>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

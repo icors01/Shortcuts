@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Shortcuts Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Media Control Hub</h1>
+            <p class="subtitle">Pause and play your streaming services with keyboard shortcuts</p>
+        </header>
+
+        <div class="main-content">
+            <section class="shortcuts-list">
+                <h2>Tracked Services</h2>
+                <div id="shortcutsList" class="shortcuts-container">
+                    <!-- Shortcuts will be dynamically added here -->
+                </div>
+            </section>
+
+            <section class="add-shortcut">
+                <h2>Add New Service</h2>
+                <form id="addShortcutForm">
+                    <div class="form-group">
+                        <label for="shortcutName">Name:</label>
+                        <input type="text" id="shortcutName" placeholder="e.g., Twitch" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shortcutUrl">URL Pattern:</label>
+                        <input type="text" id="shortcutUrl" placeholder="twitch.tv" required>
+                        <small>Enter the domain or URL pattern to match (e.g., "twitch.tv" or "youtube.com")</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shortcutKey">Keyboard Shortcut:</label>
+                        <input type="text" id="shortcutKey" placeholder="Press keys..." readonly required>
+                        <small>Click the input and press your desired key combination</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Service</button>
+                </form>
+            </section>
+
+            <section class="presets">
+                <h2>Quick Add Presets</h2>
+                <div class="preset-buttons">
+                    <button class="btn btn-secondary" data-preset="twitch">Add Twitch</button>
+                    <button class="btn btn-secondary" data-preset="youtube">Add YouTube</button>
+                    <button class="btn btn-secondary" data-preset="netflix">Add Netflix</button>
+                    <button class="btn btn-secondary" data-preset="spotify">Add Spotify Web</button>
+                </div>
+            </section>
+
+            <section class="instructions">
+                <h2>📖 How to Use</h2>
+                <div class="instruction-steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <h3>Open Your Streaming Sites</h3>
+                            <p>Open Twitch, YouTube, Netflix, etc. in separate tabs and start playing media</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <h3>Add Services Above</h3>
+                            <p>Use preset buttons or add custom services with their URL patterns</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <h3>Use Keyboard Shortcuts</h3>
+                            <p>Press your shortcuts to pause/play media on each service</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <p><strong>💡 Tip:</strong> This app sends keyboard commands to control media. Make sure the media is playing in tabs and this page has focus when using shortcuts.</p>
+                    <p><strong>⚡ Global Shortcut:</strong> Press <span class="inline-key">Ctrl+Shift+P</span> to toggle play/pause on the most recently active media</p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p class="note">💡 Keep this page open to use your shortcuts. The app detects and controls media playing in your browser tabs.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

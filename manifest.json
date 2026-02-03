@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Media Control Hub",
+  "version": "1.0.0",
+  "description": "Control YouTube and Twitch with custom keyboard shortcuts",
+  "permissions": [
+    "tabs",
+    "storage",
+    "activeTab",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.twitch.tv/*",
+        "*://*.youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "BG1.png",
+      "48": "BG1.png",
+      "128": "BG1.png"
+    }
+  },
+  "icons": {
+    "16": "BG1.png",
+    "48": "BG1.png",
+    "128": "BG1.png"
+  },
+  "commands": {
+    "toggle-youtube": {
+      "suggested_key": {
+        "default": "Alt+1"
+      },
+      "description": "Toggle YouTube playback"
+    },
+    "toggle-twitch": {
+      "suggested_key": {
+        "default": "Alt+2"
+      },
+      "description": "Toggle Twitch playback"
+    }
+  }
+}

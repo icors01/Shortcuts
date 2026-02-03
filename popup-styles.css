@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    width: 380px;
+    min-height: 450px;
+    background: #0a0a0a;
+    color: #e0e0e0;
+}
+
+.container {
+    background: #0a0a0a;
+}
+
+header {
+    background: #111;
+    color: #fff;
+    padding: 24px;
+    border-bottom: 1px solid #222;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+header h1 {
+    font-family: 'Metal Mania', 'Creepster', cursive, serif;
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.version {
+    font-size: 0.7rem;
+    opacity: 0.4;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+section {
+    padding: 20px 24px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+section:last-of-type {
+    border-bottom: none;
+}
+
+h2 {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+/* Media Tabs List */
+.media-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.media-tab-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #151515;
+    border-radius: 6px;
+    border: 1px solid #222;
+    transition: border-color 0.2s;
+}
+
+.media-tab-item:hover {
+    border-color: #333;
+}
+
+.tab-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.tab-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.tab-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.tab-title {
+    font-weight: 400;
+    color: #e0e0e0;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tab-domain {
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 2px;
+}
+
+.tab-status {
+    font-size: 0.75rem;
+    color: #888;
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+.loading, .empty-state, .error-state {
+    text-align: center;
+    padding: 16px;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.error-state {
+    color: #d32f2f;
+}
+
+/* Quick Actions */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.btn {
+    padding: 10px;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: #222;
+    border-color: #333;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Settings */
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-secondary {
+    padding: 10px;
+    background: transparent;
+    color: #888;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #151515;
+    color: #e0e0e0;
+    border-color: #333;
+}
+
+.info-text {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Footer */
+footer {
+    background: #0a0a0a;
+    padding: 16px 24px;
+    border-top: 1px solid #1a1a1a;
+}
+
+.footer-text {
+    font-size: 0.75rem;
+    color: #555;
+    text-align: center;
+}
