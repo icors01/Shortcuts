@@ -1,6 +1,6 @@
 # Media Control Hub - Installation Guide
 
-A Chrome/Edge browser extension that lets you control streaming services (Twitch, YouTube, Netflix, Spotify) with global keyboard shortcuts!
+A Chrome/Edge browser extension that lets you control streaming services (Twitch, YouTube, SoundCloud, Netflix, Spotify) with global keyboard shortcuts!
 
 ## 🚀 Installation Steps
 
@@ -26,6 +26,7 @@ A Chrome/Edge browser extension that lets you control streaming services (Twitch
 |----------|--------|
 | **Alt+1** | Toggle YouTube playback |
 | **Alt+2** | Toggle Twitch playback |
+| **Alt+3** | Toggle SoundCloud playback |
 
 ## ⚙️ Customize Shortcuts
 
@@ -38,7 +39,7 @@ A Chrome/Edge browser extension that lets you control streaming services (Twitch
 ## 💡 How to Use
 
 1. **Open Your Streaming Sites**
-   - Open Twitch, YouTube, Netflix, or Spotify in tabs
+   - Open Twitch, YouTube, SoundCloud, Netflix, or Spotify in tabs
    - Start playing videos or music
 
 2. **Use Keyboard Shortcuts**
@@ -64,6 +65,7 @@ A Chrome/Edge browser extension that lets you control streaming services (Twitch
 
 - **Twitch** - Full support for streams and VODs
 - **YouTube** - Videos, music, and live streams
+- **SoundCloud** - Web player tracks and playlists
 - **Netflix** - Movies and shows
 - **Spotify Web** - Music and podcasts
 - **Plus**: Hulu, Disney+, Prime Video, and more!

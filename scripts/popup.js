@@ -5,6 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
   setupEventListeners();
 });
 
+const SHORTCUTS_PAGE_BY_BROWSER = {
+  edge: 'edge://extensions/shortcuts',
+  default: 'chrome://extensions/shortcuts'
+};
+
 // Load active media tabs
 async function loadActiveMediaTabs() {
   const listContainer = document.getElementById('mediaTabsList');
@@ -13,7 +18,7 @@ async function loadActiveMediaTabs() {
     const response = await chrome.runtime.sendMessage({ action: 'getActiveTabs' });
     
     if (!response || response.length === 0) {
-      listContainer.innerHTML = '<p class="empty-state">No media tabs detected. Open Twitch, YouTube, Netflix, or Spotify!</p>';
+      listContainer.innerHTML = '<p class="empty-state">No media tabs detected. Open Twitch, YouTube, SoundCloud, Netflix, or Spotify!</p>';
       return;
     }
     
@@ -45,6 +50,7 @@ async function loadActiveMediaTabs() {
 function getServiceIcon(domain) {
   if (domain.includes('twitch')) return '🟣';
   if (domain.includes('youtube')) return '🔴';
+  if (domain.includes('soundcloud')) return '🟠';
   return '🎵';
 }
 
@@ -88,10 +94,17 @@ function setupEventListeners() {
   const customizeBtn = document.getElementById('customizeShortcuts');
   if (customizeBtn) {
     customizeBtn.addEventListener('click', () => {
-      chrome.runtime.openOptionsPage();
+      chrome.tabs.create({ url: getShortcutsPageUrl() });
     });
   }
   
   // Refresh media tabs every 3 seconds
   setInterval(loadActiveMediaTabs, 3000);
+}
+
+function getShortcutsPageUrl() {
+  const userAgent = navigator.userAgent.toLowerCase();
+  return userAgent.includes('edg/')
+    ? SHORTCUTS_PAGE_BY_BROWSER.edge
+    : SHORTCUTS_PAGE_BY_BROWSER.default;
 }

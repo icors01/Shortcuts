@@ -17,7 +17,12 @@ function toggleMedia() {
   const result = { success: false, hasMedia: false };
   const hostname = window.location.hostname;
 
-  // If other specific hosts need custom handling, add here
+  // Use the site player control first when the page manages playback state internally.
+  if (hostname.includes('youtube.com') && clickPlayPauseButton()) {
+    result.hasMedia = true;
+    result.success = true;
+    return result;
+  }
   
   // Try to find and control video/audio elements
   const videos = document.querySelectorAll('video');
@@ -27,14 +32,23 @@ function toggleMedia() {
   if (mediaElements.length > 0) {
     result.hasMedia = true;
     let successCount = 0;
+    const playingMedia = mediaElements.filter(media => !media.paused);
+    const targetMedia = playingMedia.length > 0
+      ? playingMedia
+      : mediaElements.filter(media => media.paused).slice(0, 1);
 
-    mediaElements.forEach(media => {
+    targetMedia.forEach(media => {
       try {
-        if (media.paused) {
-          media.play();
+        if (playingMedia.length > 0) {
+          media.pause();
           successCount++;
         } else {
-          media.pause();
+          const playAttempt = media.play();
+          if (playAttempt && typeof playAttempt.catch === 'function') {
+            playAttempt.catch(err => {
+              console.log('Error controlling media:', err);
+            });
+          }
           successCount++;
         }
       } catch (err) {
@@ -85,6 +99,11 @@ function detectSiteControls() {
   if (hostname.includes('twitch.tv')) {
     return document.querySelector('[data-a-target="player-play-pause-button"]') || document.querySelector('video');
   }
+
+  // SoundCloud
+  if (hostname.includes('soundcloud.com')) {
+    return getSoundCloudPlayButton() || document.querySelector('audio');
+  }
   
   return null;
 }
@@ -104,6 +123,11 @@ function clickPlayPauseButton() {
     button = document.querySelector('[data-a-target="player-play-pause-button"]');
     if (!button) button = document.querySelector('button[aria-label="Pause"]');
     if (!button) button = document.querySelector('button[aria-label="Play"]');
+  }
+
+  // SoundCloud
+  else if (hostname.includes('soundcloud.com')) {
+    button = getSoundCloudPlayButton();
   }
   
   // Generic play/pause button search
@@ -131,6 +155,15 @@ function clickPlayPauseButton() {
   }
   
   return false;
+}
+
+function getSoundCloudPlayButton() {
+  return document.querySelector('button.playControls__play')
+    || document.querySelector('button.playControl')
+    || document.querySelector('button[aria-label="Pause current"]')
+    || document.querySelector('button[aria-label="Play current"]')
+    || document.querySelector('button[title="Pause current"]')
+    || document.querySelector('button[title="Play current"]');
 }
 
 // Log when content script is injected

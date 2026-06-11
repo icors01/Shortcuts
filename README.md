@@ -1,11 +1,11 @@
 # Browser Shortcuts Manager
 
-A local web application that allows you to create and use custom keyboard shortcuts to open and control your favorite streaming services like Twitch and YouTube.
+A local web application that allows you to create and use custom keyboard shortcuts to open and control your favorite streaming services like Twitch, YouTube, and SoundCloud.
 
 ## Features
 
 - 🎮 **Custom Keyboard Shortcuts**: Create personalized shortcuts to open any website
-- 🚀 **Quick Presets**: One-click addition of Twitch and YouTube
+- 🚀 **Quick Presets**: One-click addition of Twitch, YouTube, and SoundCloud support in the extension
 - ⏯️ **Media Controls**: Global keyboard shortcuts to control media playback
 - 💾 **Persistent Storage**: Your shortcuts are saved locally in your browser
 - 🎨 **Beautiful UI**: Modern, responsive design that works on any device

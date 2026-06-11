@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Media Control Hub",
   "version": "1.0.0",
-  "description": "Control YouTube and Twitch with custom keyboard shortcuts",
+  "description": "Control YouTube, Twitch, SoundCloud, and other media sites with custom keyboard shortcuts",
   "permissions": [
     "tabs",
     "storage",
@@ -24,6 +24,7 @@
         "*://*.youtube.com/*",
         "*://*.netflix.com/*",
         "*://*.open.spotify.com/*",
+        "*://*.soundcloud.com/*",
         "*://*.hulu.com/*",
         "*://*.disneyplus.com/*"
       ],
@@ -56,6 +57,12 @@
         "default": "Alt+2"
       },
       "description": "Toggle Twitch playback"
+    },
+    "toggle-soundcloud": {
+      "suggested_key": {
+        "default": "Alt+3"
+      },
+      "description": "Toggle SoundCloud playback"
     }
   }
 }

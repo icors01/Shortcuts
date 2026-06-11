@@ -6,7 +6,8 @@ chrome.commands.onCommand.addListener((command) => {
   // Toggle specific service
   const serviceMap = {
     'toggle-youtube': 'youtube.com',
-    'toggle-twitch': 'twitch.tv'
+    'toggle-twitch': 'twitch.tv',
+    'toggle-soundcloud': 'soundcloud.com'
   };
   
   const domain = serviceMap[command];
@@ -64,7 +65,7 @@ async function sendToggleMessage(tabId) {
     try {
       await chrome.scripting.executeScript({
         target: { tabId },
-        files: ['content.js']
+        files: ['scripts/content.js']
       });
       return await chrome.tabs.sendMessage(tabId, { action: 'toggleMedia' });
     } catch (injectErr) {
@@ -134,7 +135,7 @@ chrome.runtime.onInstalled.addListener(() => {
 // Inject content script into all matching tabs
 async function injectContentScriptsIntoAllTabs() {
   const tabs = await chrome.tabs.query({});
-  const domains = ['youtube.com', 'twitch.tv', 'netflix.com', 'open.spotify.com', 'hulu.com', 'disneyplus.com'];
+  const domains = ['youtube.com', 'twitch.tv', 'netflix.com', 'open.spotify.com', 'soundcloud.com', 'hulu.com', 'disneyplus.com'];
   
   for (const tab of tabs) {
     if (tab.url) {
