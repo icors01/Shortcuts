@@ -87,11 +87,18 @@ h2 {
     background: #151515;
     border-radius: 6px;
     border: 1px solid #222;
-    transition: border-color 0.2s;
+    transition: background 0.15s, border-color 0.15s;
+    cursor: pointer;
+    user-select: none;
 }
 
 .media-tab-item:hover {
-    border-color: #333;
+    background: #1e1e1e;
+    border-color: #444;
+}
+
+.media-tab-item:active {
+    background: #252525;
 }
 
 .tab-info {

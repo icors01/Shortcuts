@@ -5,6 +5,10 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'toggleMedia') {
     const result = toggleMedia();
     sendResponse(result);
+  } else if (request.action === 'soundcloudNext') {
+    sendResponse(triggerSoundCloudButton('next'));
+  } else if (request.action === 'soundcloudPrev') {
+    sendResponse(triggerSoundCloudButton('prev'));
   } else if (request.action === 'checkMedia') {
     const result = checkMedia();
     sendResponse(result);
@@ -17,8 +21,9 @@ function toggleMedia() {
   const result = { success: false, hasMedia: false };
   const hostname = window.location.hostname;
 
-  // Use the site player control first when the page manages playback state internally.
-  if (hostname.includes('youtube.com') && clickPlayPauseButton()) {
+  // Try the site player button first for all services — it is the most reliable
+  // approach and avoids toggling the wrong media element on multi-video pages.
+  if (clickPlayPauseButton()) {
     result.hasMedia = true;
     result.success = true;
     return result;
@@ -165,6 +170,106 @@ function getSoundCloudPlayButton() {
     || document.querySelector('button[title="Pause current"]')
     || document.querySelector('button[title="Play current"]');
 }
+
+function getSoundCloudNextButton() {
+  return document.querySelector('button.skipControl__next')
+    || document.querySelector('button[aria-label="Skip to next"]')
+    || document.querySelector('button[title="Skip to next"]');
+}
+
+function getSoundCloudPreviousButton() {
+  return document.querySelector('button.skipControl__previous')
+    || document.querySelector('button[aria-label="Skip to previous"]')
+    || document.querySelector('button[title="Skip to previous"]');
+}
+
+function triggerSoundCloudButton(direction) {
+  const button = direction === 'next' ? getSoundCloudNextButton() : getSoundCloudPreviousButton();
+  if (button) {
+    button.click();
+    return { success: true, hasMedia: true };
+  }
+  return { success: false, hasMedia: true };
+}
+
+function isEditableTarget(target) {
+  if (!target || !target.closest) return false;
+  return !!target.closest('input, textarea, select, [contenteditable="true"]');
+}
+
+if (window.location.hostname.includes('soundcloud.com')) {
+  document.addEventListener('keydown', (event) => {
+    if (isEditableTarget(event.target)) return;
+
+    if (event.key === 'ArrowRight') {
+      const nextButton = getSoundCloudNextButton();
+      if (nextButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        nextButton.click();
+      }
+    } else if (event.key === 'ArrowLeft') {
+      const previousButton = getSoundCloudPreviousButton();
+      if (previousButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        previousButton.click();
+      }
+    }
+  }, true);
+}
+
+// Notify the background whenever the user plays or pauses media on a tracked service,
+// so each shortcut always targets the last tab that was actually interacted with.
+(function trackMediaInteractions() {
+  const TRACKED = ['youtube.com', 'twitch.tv', 'soundcloud.com'];
+  if (!TRACKED.some(d => window.location.hostname.includes(d))) return;
+
+  // Track the most recent genuine user input on this page.
+  // Only media events that fire within 3 s of a real click or keypress are
+  // treated as user-initiated, which filters out programmatic play/pause events
+  // that sites fire during page load and player initialisation.
+  let lastUserInputTime = 0;
+  let notifyTimeout = null;
+
+  function recordUserInput() { lastUserInputTime = Date.now(); }
+  document.addEventListener('pointerdown', recordUserInput, { capture: true, passive: true });
+  document.addEventListener('keydown',     recordUserInput, { capture: true, passive: true });
+
+  function notifyInteraction() {
+    clearTimeout(notifyTimeout);
+    notifyTimeout = setTimeout(() => {
+      chrome.runtime.sendMessage({ action: 'mediaInteracted' }).catch(() => {});
+    }, 200);
+  }
+
+  function attachListeners(el) {
+    if (el._mediaHubTracked) return;
+    el._mediaHubTracked = true;
+    const handler = () => {
+      // Only notify if the user recently clicked or pressed a key on this page
+      if (Date.now() - lastUserInputTime < 3000) {
+        notifyInteraction();
+      }
+    };
+    el.addEventListener('play',  handler);
+    el.addEventListener('pause', handler);
+  }
+
+  function scanMediaElements() {
+    document.querySelectorAll('video, audio').forEach(attachListeners);
+  }
+
+  // Watch for media elements added dynamically (SPAs like YouTube navigate without reload)
+  const observer = new MutationObserver(scanMediaElements);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scanMediaElements);
+  } else {
+    scanMediaElements();
+  }
+}());
 
 // Log when content script is injected
 console.log('Media Control Hub content script loaded on:', window.location.hostname);

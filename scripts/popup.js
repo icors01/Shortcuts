@@ -28,7 +28,7 @@ async function loadActiveMediaTabs() {
       const status = tab.isPlaying ? '▶️ Playing' : '⏸️ Paused';
       
       return `
-        <div class="media-tab-item">
+        <div class="media-tab-item" data-tab-id="${tab.id}" title="Switch to this tab">
           <div class="tab-info">
             <span class="tab-icon">${icon}</span>
             <div class="tab-details">
@@ -40,6 +40,17 @@ async function loadActiveMediaTabs() {
         </div>
       `;
     }).join('');
+
+    // Attach click listeners to switch to the selected tab
+    listContainer.querySelectorAll('.media-tab-item[data-tab-id]').forEach(item => {
+      item.addEventListener('click', () => {
+        const tabId = parseInt(item.dataset.tabId, 10);
+        chrome.tabs.update(tabId, { active: true });
+        chrome.tabs.get(tabId, (tab) => {
+          if (tab) chrome.windows.update(tab.windowId, { focused: true });
+        });
+      });
+    });
   } catch (error) {
     console.error('Error loading media tabs:', error);
     listContainer.innerHTML = '<p class="error-state">Error loading media tabs</p>';

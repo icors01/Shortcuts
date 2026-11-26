@@ -59,10 +59,19 @@
       "description": "Toggle Twitch playback"
     },
     "toggle-soundcloud": {
-      "suggested_key": {
-        "default": "Alt+3"
-      },
       "description": "Toggle SoundCloud playback"
+    },
+    "soundcloud-next": {
+      "suggested_key": {
+        "default": "Alt+Right"
+      },
+      "description": "Skip to next track on SoundCloud"
+    },
+    "soundcloud-prev": {
+      "suggested_key": {
+        "default": "Alt+Left"
+      },
+      "description": "Skip to previous track on SoundCloud"
     }
   }
 }
