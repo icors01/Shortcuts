@@ -2,6 +2,12 @@
 
 Media Control Hub is a Manifest V3 browser extension for controlling media across tabs in Chrome, Edge, and Brave. Use the toolbar popup to play or pause a specific tab, skip tracks, toggle shuffle, or put an eligible video into Picture-in-Picture.
 
+## Screenshots
+
+| Media controls | Keyboard shortcuts |
+| --- | --- |
+| ![Media Control Hub showing playback controls, track navigation, shuffle, and Picture-in-Picture across sample media tabs](docs/screenshots/media-tabs.png) | ![Media Control Hub showing the expanded shortcuts list with the SoundCloud Alt+Down binding](docs/screenshots/shortcuts.png) |
+
 ## Install or update
 
 1. Clone this repository or download and extract it from GitHub.
@@ -26,11 +32,11 @@ If the extension is already loaded, update the files in that same folder, then s
 | --- | --- |
 | Toggle YouTube playback | `Alt+1` |
 | Toggle Twitch playback | `Alt+2` |
-| Toggle SoundCloud playback | Unassigned |
+| Toggle SoundCloud playback | `Alt+Down` |
 | Next SoundCloud track | `Alt+Right` |
-| Previous SoundCloud track | `Alt+Left` |
+| Previous SoundCloud track | Unassigned |
 
-The browser may leave a shortcut unassigned if the keys are already in use. When there are multiple tabs for a service, a shortcut prefers the active tab for that service, then the last remembered tab, then the most recently accessed matching tab.
+Use **Edit shortcuts** to assign Previous SoundCloud track or change any binding. The browser may leave a suggested shortcut unassigned if the keys are already in use. When there are multiple tabs for a service, a shortcut prefers the active tab for that service, then the last remembered tab, then the most recently accessed matching tab.
 
 ## Standalone URL launcher
 

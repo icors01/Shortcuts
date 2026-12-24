@@ -26,7 +26,9 @@ A Chrome/Edge browser extension that lets you control streaming services (Twitch
 |----------|--------|
 | **Alt+1** | Toggle YouTube playback |
 | **Alt+2** | Toggle Twitch playback |
-| **Alt+3** | Toggle SoundCloud playback |
+| **Alt+Down** | Toggle SoundCloud playback |
+| **Alt+Right** | Next SoundCloud track |
+| **Unassigned** | Previous SoundCloud track |
 
 ## ⚙️ Customize Shortcuts
 
