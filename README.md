@@ -6,7 +6,7 @@ Media Control Hub is a Manifest V3 browser extension for controlling media acros
 
 | Media controls | Keyboard shortcuts |
 | --- | --- |
-| ![Media Control Hub showing playback controls, track navigation, shuffle, and Picture-in-Picture across sample media tabs](docs/screenshots/media-tabs.png) | ![Media Control Hub showing the expanded shortcuts list with the SoundCloud Alt+Down binding](docs/screenshots/shortcuts.png) |
+| ![Media Control Hub showing playback controls, track navigation, shuffle, and Picture-in-Picture across Kick, SoundCloud, YouTube, and Twitch](docs/screenshots/media-tabs.png) | ![Media Control Hub showing the expanded shortcuts list with the SoundCloud Alt+Down binding](docs/screenshots/shortcuts.png) |
 
 ## Install or update
 
