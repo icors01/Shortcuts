@@ -207,8 +207,13 @@ async function createMediaRow(tab, granted, fresh = false) {
   const domain = builtIn ?? site.domain;
   const service = builtIn ? SERVICES[builtIn] : domain;
   const canAccess = Boolean(builtIn) || granted.has(site.pattern);
+  const page = new URL(tab.url);
+  page.username = '';
+  page.password = '';
+  page.hash = '';
   const row = {
     id: tab.id,
+    orderPage: page.href,
     title: tab.title || service,
     domain,
     service,

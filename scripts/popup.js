@@ -281,38 +281,64 @@ function updateRow(row, tab) {
   row.open.setAttribute('aria-label', 'Open tab for ' + tab.title);
 }
 
+function matchOrder(visible) {
+  const remaining = new Map(visible.map(row => [row.tab.id, row]));
+  const matches = rowOrder.map(entry => {
+    const row = remaining.get(entry.id);
+    if (!row || row.tab.orderPage !== entry.page) return null;
+    remaining.delete(entry.id);
+    return row;
+  });
+
+  // Browser tab IDs can change when tabs are restored. Match by page only
+  // after exact ID and page matches have reserved their slots.
+  for (const [index, entry] of rowOrder.entries()) {
+    if (matches[index]) continue;
+    const row = [...remaining.values()].find(candidate => candidate.tab.orderPage === entry.page);
+    if (row) {
+      matches[index] = row;
+      remaining.delete(row.tab.id);
+    }
+  }
+  return { matches, remaining };
+}
+
+function visibleRows() {
+  return Array.from(mediaList.children, item => rows.get(Number(item.dataset.tabId)));
+}
+
 function applyRowOrder() {
   if (draggedRow) return;
-  const positions = new Map(rowOrder.map((id, index) => [id, index]));
-  const items = Array.from(mediaList.children);
-  items.sort((a, b) =>
-    (positions.get(Number(a.dataset.tabId)) ?? Infinity) -
-    (positions.get(Number(b.dataset.tabId)) ?? Infinity));
-  for (const [index, item] of items.entries()) {
+  const { matches, remaining } = matchOrder(visibleRows());
+  const ordered = [...matches.filter(Boolean), ...remaining.values()];
+  for (const [index, { item }] of ordered.entries()) {
     const current = mediaList.children[index];
     if (current !== item) mediaList.insertBefore(item, current);
   }
 }
 
 function moveRow(row, target, after) {
-  const before = Array.from(mediaList.children, item => Number(item.dataset.tabId));
-  const targetId = Number(target.dataset.tabId);
-  const from = before.indexOf(row.tab.id);
-  if (from === -1 || !before.includes(targetId) || targetId === row.tab.id) return;
+  const before = visibleRows();
+  const targetRow = rows.get(Number(target.dataset.tabId));
+  const from = before.indexOf(row);
+  if (from === -1 || !before.includes(targetRow) || targetRow === row) return;
 
-  const reordered = before.filter(id => id !== row.tab.id);
-  const position = reordered.indexOf(targetId) + Number(after);
+  const reordered = before.filter(candidate => candidate !== row);
+  const position = reordered.indexOf(targetRow) + Number(after);
   if (from === position) return;
-  reordered.splice(position, 0, row.tab.id);
+  reordered.splice(position, 0, row);
 
   // Keep the saved slots for tabs that temporarily disappear from the media list.
-  const visible = new Set(before);
+  const { matches, remaining } = matchOrder(before);
+  const entryFor = ({ tab }) => ({ id: tab.id, page: tab.orderPage });
   let index = 0;
-  rowOrder = Array.from(new Set([...rowOrder, ...before]), id =>
-    visible.has(id) ? reordered[index++] : id);
+  rowOrder = [
+    ...rowOrder.map((entry, slot) => matches[slot] ? entryFor(reordered[index++]) : entry),
+    ...Array.from(remaining, () => entryFor(reordered[index++]))
+  ];
   applyRowOrder();
   reorderMessage.textContent = row.tab.title + ' moved to position ' + (position + 1) + ' of ' + before.length + '.';
-  chrome.storage.session.set({ mediaTabOrder: rowOrder }).catch(() => {
+  chrome.storage.local.set({ mediaTabOrder: rowOrder }).catch(() => {
     reorderMessage.textContent += ' This order could not be saved.';
   });
 }
@@ -493,8 +519,10 @@ chrome.permissions.onRemoved.addListener(() => {
   refreshMediaTabs();
 });
 
-chrome.storage.session.get('mediaTabOrder').then(({ mediaTabOrder }) => {
-  if (Array.isArray(mediaTabOrder)) rowOrder = mediaTabOrder.filter(Number.isInteger);
+chrome.storage.local.get('mediaTabOrder').then(({ mediaTabOrder }) => {
+  if (Array.isArray(mediaTabOrder)) {
+    rowOrder = mediaTabOrder.filter(entry => Number.isInteger(entry?.id) && typeof entry.page === 'string');
+  }
 }).catch(() => {}).finally(refreshMediaTabs);
 
 setupSiteAccess();

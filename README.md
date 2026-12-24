@@ -19,7 +19,7 @@ If the extension is already loaded, update the files in that same folder, then s
 
 ## Use the hub
 
-- **Media tabs** lets you arrange tabs in your preferred order. Drag a row by its handle, or focus the handle and press the Up or Down arrow key. The order is saved for the current browser session. Each row shows the tab title, site icon, and playback state, with controls for that exact tab and a separate button to open it.
+- **Media tabs** lets you arrange tabs in your preferred order. Drag a row by its handle, or focus the handle and press the Up or Down arrow key. The order is saved in this browser profile and survives extension reloads. Each row shows the tab title, site icon, and playback state, with controls for that exact tab and a separate button to open it.
 - **Play and pause** are available on supported players. The extension has built-in site access for YouTube, Twitch, SoundCloud, Spotify Web, Netflix, Hulu, and Disney+.
 - **Other sites** can appear when the browser detects audio. Select **Enable** to grant access to that site. For a paused or muted player, open its tab and use **Enable this site** in the popup. Controls depend on whether the extension can reach the player.
 - **Previous and next track** appear for SoundCloud and Spotify Web when the player exposes them. **Shuffle** uses the site's own setting and also appears on other enabled sites when the hub can identify their shuffle toggle.
