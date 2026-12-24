@@ -67,19 +67,24 @@ h2 { font-size: 13px; }
 .media-tab {
     display: grid;
     position: relative;
-    grid-template-columns: 14px 22px minmax(0, 1fr) auto;
+    grid-template-columns: 12px 19px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 4px 8px;
+    gap: 4px 6px;
     min-height: 55px;
     padding: 7px 4px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #2b2533;
 }
 
 .media-tab:hover, .media-tab:focus-within { background: #1d1825; }
 
+.media-tab[data-playback="playing"] { background: #201929; }
+
+.media-tab[data-playback="playing"]:hover,
+.media-tab[data-playback="playing"]:focus-within { background: #271e32; }
+
 .drag-handle {
     display: grid;
-    width: 14px;
+    width: 12px;
     padding: 0;
     place-items: center;
     align-self: stretch;
@@ -115,8 +120,8 @@ h2 { font-size: 13px; }
 
 .tab-icon {
     display: grid;
-    width: 22px;
-    height: 22px;
+    width: 19px;
+    height: 20px;
     place-items: center;
     align-self: start;
     margin-top: 2px;
@@ -131,8 +136,8 @@ h2 { font-size: 13px; }
 
 .tab-favicon {
     visibility: hidden;
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     object-fit: contain;
 }
 
@@ -211,10 +216,10 @@ h2 { font-size: 13px; }
 .tab-transport:has(.playback-button[hidden]) { display: none; }
 
 .tab-utilities {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 22px;
+    grid-template-rows: 18px 18px;
+    justify-items: center;
     width: 24px;
 }
 
@@ -300,10 +305,13 @@ button:focus-visible, .shortcuts summary:focus-visible {
 
 .tab-utilities button {
     width: 22px;
-    height: 20px;
-    min-height: 20px;
+    height: 18px;
+    min-height: 18px;
     color: var(--muted);
 }
+
+.tab-utilities .pip-button { grid-row: 1; }
+.tab-utilities .open-button { grid-row: 2; }
 
 .pip-button::before {
     content: "";
