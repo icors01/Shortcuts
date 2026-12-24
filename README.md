@@ -1,72 +1,45 @@
-# Browser Shortcuts Manager
+# Media Control Hub
 
-A local web application that allows you to create and use custom keyboard shortcuts to open and control your favorite streaming services like Twitch, YouTube, and SoundCloud.
+Media Control Hub is a Manifest V3 browser extension for controlling media across tabs in Chrome, Edge, and Brave. Use the toolbar popup to play or pause a specific tab, skip tracks, toggle shuffle, or put an eligible video into Picture-in-Picture.
 
-## Features
+## Install or update
 
-- 🎮 **Custom Keyboard Shortcuts**: Create personalized shortcuts to open any website
-- 🚀 **Quick Presets**: One-click addition of Twitch, YouTube, and SoundCloud support in the extension
-- ⏯️ **Media Controls**: Global keyboard shortcuts to control media playback
-- 💾 **Persistent Storage**: Your shortcuts are saved locally in your browser
-- 🎨 **Beautiful UI**: Modern, responsive design that works on any device
+1. Clone this repository or download and extract it from GitHub.
+2. Open your browser's extensions page. Use `chrome://extensions` in Chrome, `edge://extensions` in Edge, or `brave://extensions` in Brave.
+3. Enable **Developer mode**, select **Load unpacked**, and choose the folder that contains `manifest.json`.
+4. Pin **Media Control Hub** from the browser's Extensions menu to keep it handy.
 
-## Project Structure
+If the extension is already loaded, update the files in that same folder, then select **Reload** on its extension card. Refresh any media tabs that were open during the update.
 
-```
-📁 Shortcuts/
-├── 📄 index.html              # Main application page
-├── 📄 popup.html              # Browser extension popup
-├── 📄 manifest.json           # Extension configuration
-├── 📁 scripts/
-│   ├── app.js                 # Main application logic
-│   ├── background.js          # Background service worker
-│   ├── content.js             # Content script for injecting into web pages
-│   └── popup.js               # Popup script
-├── 📁 styles/
-│   ├── styles.css             # Main application styles
-│   └── popup-styles.css       # Popup styles
-├── 📁 images/
-│   └── BG1.png               # Logo and extension icon
-├── 📁 docs/
-│   └── INSTALLATION.md        # Installation instructions
-└── 📄 README.md               # This file
+## Use the hub
 
-```
+- **Media tabs** puts playing tabs first. Each row shows the tab title, site icon, and playback state, with controls for that exact tab and a separate button to open it.
+- **Play and pause** are available on supported players. The extension has built-in site access for YouTube, Twitch, SoundCloud, Spotify Web, Netflix, Hulu, and Disney+.
+- **Other sites** can appear when the browser detects audio. Select **Enable** to grant access to that site. For a paused or muted player, open its tab and use **Enable this site** in the popup. Controls depend on whether the extension can reach the player.
+- **Previous and next track** appear for SoundCloud and Spotify Web when the player exposes them. **Shuffle** uses the site's own setting and also appears on other enabled sites when the hub can identify their shuffle toggle.
+- **Picture-in-Picture** appears on eligible videos. Click the small PiP icon to enter or exit. If the browser requires a click inside the page, the hub opens the tab and offers an in-page button.
+- **Shortcuts** starts collapsed. Expand it to see your current assignments and select **Edit shortcuts** to change them.
 
-## How to Use
+## Default keyboard shortcuts
 
-1. **Open the App**: Double-click `index.html` to open it in your browser
-2. **Add Shortcuts**: 
-   - Use quick preset buttons for popular services, or
-   - Manually add custom shortcuts by filling in the form
-3. **Record Key Combinations**: Click the shortcut input field and press your desired key combination
-4. **Use Your Shortcuts**: Keep the page open in a tab and press your shortcuts anywhere to open the URLs
+| Action | Suggested binding |
+| --- | --- |
+| Toggle YouTube playback | `Alt+1` |
+| Toggle Twitch playback | `Alt+2` |
+| Toggle SoundCloud playback | Unassigned |
+| Next SoundCloud track | `Alt+Right` |
+| Previous SoundCloud track | `Alt+Left` |
 
-## Keyboard Shortcuts
+The browser may leave a shortcut unassigned if the keys are already in use. When there are multiple tabs for a service, a shortcut prefers the active tab for that service, then the last remembered tab, then the most recently accessed matching tab.
 
-### Custom Shortcuts
-- Configure any key combination (e.g., Ctrl+Alt+T for Twitch)
-- Shortcuts work when the page is open in any tab
+## Standalone URL launcher
 
-## Technical Details
+Open `index.html` to create shortcuts that open websites. The launcher saves its shortcuts locally and listens for them while that page has focus. Manage playback and browser-wide bindings through the extension popup.
 
-- Pure HTML, CSS, and JavaScript (no dependencies)
-- Uses localStorage for persistent data storage
-- Works completely offline once opened
-- No server or installation required
-- Organized file structure for better maintainability:
-  - `scripts/` - All JavaScript functionality
-  - `styles/` - CSS stylesheets
-  - `images/` - Image assets (icons and logos)
-  - `docs/` - Documentation files
-- Firefox
-- Safari
-- Opera
+## Project layout
 
-## Limitations
-
-- Shortcuts only work when the application page is open in your browser
-- Media controls work for the current browser tab
-- Cannot control applications outside the browser
-
-Enjoy your streamlined browsing experience! 🎉
+- `manifest.json` defines the extension, permissions, and browser commands.
+- `popup.html`, `styles/popup-styles.css`, and `scripts/popup.js` implement the toolbar UI.
+- `scripts/background.js` handles discovery, permissions, and command routing.
+- `scripts/content.js` reads player state and runs controls inside media tabs.
+- `index.html`, `styles/styles.css`, and `scripts/app.js` implement the URL launcher.

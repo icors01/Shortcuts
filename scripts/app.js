@@ -198,27 +198,50 @@ class ShortcutsManager {
         const container = document.getElementById('shortcutsList');
         
         if (this.shortcuts.length === 0) {
-            container.innerHTML = '<p class="empty-state">No shortcuts added yet. Add one below!</p>';
+            const empty = document.createElement('p');
+            empty.className = 'empty-state';
+            empty.textContent = 'No shortcuts added yet. Add one below!';
+            container.replaceChildren(empty);
             return;
         }
 
-        container.innerHTML = this.shortcuts.map(shortcut => `
-            <div class="shortcut-item" data-id="${shortcut.id}">
-                <div class="shortcut-info">
-                    <h3>${shortcut.name}</h3>
-                    <p class="url">${shortcut.url}</p>
-                    <span class="key-badge">${shortcut.keyCombo}</span>
-                </div>
-                <div class="shortcut-actions">
-                    <button class="btn-icon btn-test" onclick="manager.executeShortcut(${JSON.stringify(shortcut).replace(/"/g, '&quot;')})" title="Test">
-                        ▶️
-                    </button>
-                    <button class="btn-icon btn-delete" onclick="manager.deleteShortcut(${shortcut.id})" title="Delete">
-                        🗑️
-                    </button>
-                </div>
-            </div>
-        `).join('');
+        const rows = this.shortcuts.map(shortcut => {
+            const row = document.createElement('div');
+            row.className = 'shortcut-item';
+
+            const info = document.createElement('div');
+            info.className = 'shortcut-info';
+            const name = document.createElement('h3');
+            name.textContent = shortcut.name;
+            const url = document.createElement('p');
+            url.className = 'url';
+            url.textContent = shortcut.url;
+            const key = document.createElement('kbd');
+            key.className = 'key-badge';
+            key.textContent = shortcut.keyCombo;
+            info.append(name, url, key);
+
+            const actions = document.createElement('div');
+            actions.className = 'shortcut-actions';
+            const test = document.createElement('button');
+            test.type = 'button';
+            test.className = 'btn-icon btn-test';
+            test.textContent = '▶️';
+            test.setAttribute('aria-label', 'Test ' + shortcut.name);
+            test.addEventListener('click', () => this.executeShortcut(shortcut));
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'btn-icon btn-delete';
+            remove.textContent = '🗑️';
+            remove.setAttribute('aria-label', 'Delete ' + shortcut.name);
+            remove.addEventListener('click', () => this.deleteShortcut(shortcut.id));
+
+            actions.append(test, remove);
+            row.append(info, actions);
+            return row;
+        });
+        container.replaceChildren(...rows);
     }
 
     // Show notification
