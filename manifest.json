@@ -71,9 +71,6 @@
       "description": "Toggle SoundCloud playback"
     },
     "soundcloud-next": {
-      "suggested_key": {
-        "default": "Alt+Right"
-      },
       "description": "Skip to next track on SoundCloud"
     },
     "soundcloud-prev": {

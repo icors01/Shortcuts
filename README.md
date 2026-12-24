@@ -33,10 +33,10 @@ If the extension is already loaded, update the files in that same folder, then s
 | Toggle YouTube playback | `Alt+1` |
 | Toggle Twitch playback | `Alt+2` |
 | Toggle SoundCloud playback | `Alt+Down` |
-| Next SoundCloud track | `Alt+Right` |
+| Next SoundCloud track | Unassigned |
 | Previous SoundCloud track | Unassigned |
 
-Use **Edit shortcuts** to assign Previous SoundCloud track or change any binding. The browser may leave a suggested shortcut unassigned if the keys are already in use. When there are multiple tabs for a service, a shortcut prefers the active tab for that service, then the last remembered tab, then the most recently accessed matching tab.
+Use **Edit shortcuts** to assign Next and Previous SoundCloud track or change any binding. The browser may leave a suggested shortcut unassigned if the keys are already in use. When there are multiple tabs for a service, a shortcut prefers the active tab for that service, then the last remembered tab, then the most recently accessed matching tab.
 
 ## Standalone URL launcher
 
