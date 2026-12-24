@@ -6,53 +6,35 @@
     <title>Media Control Hub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Metal+Mania&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/popup-styles.css">
+    <script src="scripts/popup.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="header-content">
-                <img src="images/BG1.png" alt="Logo" class="header-logo">
-                <div>
-                    <h1>Media Control</h1>
-                    <p class="version">v1.0</p>
-                </div>
-            </div>
-        </header>
+    <header class="brand">
+        <img src="images/BG1.png" alt="" width="42" height="42">
+        <h1>Media Control Hub</h1>
+    </header>
 
-        <section class="active-media">
-            <h2>Active Media Tabs</h2>
-            <div id="mediaTabsList" class="media-list">
-                <p class="loading">Scanning tabs...</p>
+    <main>
+        <section aria-labelledby="mediaHeading">
+            <div class="section-heading">
+                <h2 id="mediaHeading">Media tabs</h2>
+                <button type="button" id="enableSite" hidden>Enable this site</button>
             </div>
+            <p id="siteMessage" class="message" role="status" hidden></p>
+            <p id="mediaMessage" class="message" role="status">Looking for media tabs…</p>
+            <ul id="mediaTabsList" class="media-list"></ul>
         </section>
 
-
-        <section class="quick-actions">
-            <h2>Quick Actions</h2>
-            <div class="action-buttons">
-                <button class="btn" data-service="twitch.tv">Control Twitch</button>
-                <button class="btn" data-service="youtube.com">Control YouTube</button>
-                <button class="btn" data-service="soundcloud.com">Control SoundCloud</button>
+        <details class="shortcuts">
+            <summary><h2>Shortcuts</h2></summary>
+            <div class="shortcut-settings">
+                <button type="button" id="customizeShortcuts">Edit shortcuts</button>
             </div>
-        </section>
-
-        <section class="settings">
-            <h2>Settings</h2>
-            <div class="settings-content">
-                <button id="customizeShortcuts" class="btn-secondary">Customize Shortcuts</button>
-                <p class="info-text">
-                    Alt+1 for YouTube • Alt+2 for Twitch • SoundCloud play/pause, next, and previous are editable • Defaults: Alt+Right / Alt+Left for next/prev
-                </p>
-            </div>
-        </section>
-
-        <footer>
-            <p class="footer-text">Keep this tab open for shortcuts to work</p>
-        </footer>
-    </div>
-
-    <script src="scripts/popup.js"></script>
+            <p id="shortcutMessage" class="message" role="status" hidden></p>
+            <dl id="shortcutList" class="shortcut-list"></dl>
+        </details>
+    </main>
 </body>
 </html>

@@ -1,18 +1,22 @@
 {
   "manifest_version": 3,
   "name": "Media Control Hub",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Control YouTube, Twitch, SoundCloud, and other media sites with custom keyboard shortcuts",
   "permissions": [
     "tabs",
     "storage",
-    "activeTab",
     "scripting",
-    "notifications"
+    "favicon"
   ],
   "host_permissions": [
-    "https://*/*",
-    "http://*/*"
+    "*://*.twitch.tv/*",
+    "*://*.youtube.com/*",
+    "*://*.netflix.com/*",
+    "*://*.open.spotify.com/*",
+    "*://*.soundcloud.com/*",
+    "*://*.hulu.com/*",
+    "*://*.disneyplus.com/*"
   ],
   "background": {
     "service_worker": "scripts/background.js"
@@ -28,7 +32,9 @@
         "*://*.hulu.com/*",
         "*://*.disneyplus.com/*"
       ],
-      "js": ["scripts/content.js"],
+      "js": [
+        "scripts/content.js"
+      ],
       "run_at": "document_start"
     }
   ],
@@ -73,5 +79,9 @@
       },
       "description": "Skip to previous track on SoundCloud"
     }
-  }
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
 }
