@@ -6,7 +6,7 @@ Media Control Hub is a Manifest V3 browser extension for controlling media acros
 
 | Media controls | Keyboard shortcuts |
 | --- | --- |
-| ![Media Control Hub showing playback controls, track navigation, shuffle, and Picture-in-Picture across sample media tabs](docs/screenshots/media-tabs.png) | ![Media Control Hub showing the expanded shortcuts list with the SoundCloud Alt+Down binding](docs/screenshots/shortcuts.png) |
+| ![Media Control Hub showing playback controls, track navigation, shuffle, and Picture-in-Picture across Kick, SoundCloud, YouTube, and Twitch](docs/screenshots/media-tabs-live.png) | ![Media Control Hub showing the expanded shortcuts list with the SoundCloud Alt+Down binding](docs/screenshots/shortcuts.png) |
 
 ## Install or update
 
@@ -19,7 +19,7 @@ If the extension is already loaded, update the files in that same folder, then s
 
 ## Use the hub
 
-- **Media tabs** puts playing tabs first. Each row shows the tab title, site icon, and playback state, with controls for that exact tab and a separate button to open it.
+- **Media tabs** lets you arrange tabs in your preferred order. Drag a row by its handle, or focus the handle and press the Up or Down arrow key. The order is saved in this browser profile and survives extension reloads. Each row shows the tab title, site icon, and playback state, with controls for that exact tab and a separate button to open it.
 - **Play and pause** are available on supported players. The extension has built-in site access for YouTube, Twitch, SoundCloud, Spotify Web, Netflix, Hulu, and Disney+.
 - **Other sites** can appear when the browser detects audio. Select **Enable** to grant access to that site. For a paused or muted player, open its tab and use **Enable this site** in the popup. Controls depend on whether the extension can reach the player.
 - **Previous and next track** appear for SoundCloud and Spotify Web when the player exposes them. **Shuffle** uses the site's own setting and also appears on other enabled sites when the hub can identify their shuffle toggle.
@@ -33,10 +33,10 @@ If the extension is already loaded, update the files in that same folder, then s
 | Toggle YouTube playback | `Alt+1` |
 | Toggle Twitch playback | `Alt+2` |
 | Toggle SoundCloud playback | `Alt+Down` |
-| Next SoundCloud track | `Alt+Right` |
+| Next SoundCloud track | Unassigned |
 | Previous SoundCloud track | Unassigned |
 
-Use **Edit shortcuts** to assign Previous SoundCloud track or change any binding. The browser may leave a suggested shortcut unassigned if the keys are already in use. When there are multiple tabs for a service, a shortcut prefers the active tab for that service, then the last remembered tab, then the most recently accessed matching tab.
+Use **Edit shortcuts** to assign Next and Previous SoundCloud track or change any binding. The browser may leave a suggested shortcut unassigned if the keys are already in use. When there are multiple tabs for a service, a shortcut prefers the active tab for that service, then the last remembered tab, then the most recently accessed matching tab.
 
 ## Standalone URL launcher
 

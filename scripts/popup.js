@@ -8,6 +8,11 @@ const shortcutMessage = document.getElementById('shortcutMessage');
 const rows = new Map();
 let revision = 0;
 let refreshing = false;
+let rowOrder = [];
+let draggedRow = null;
+let dropTarget = null;
+
+const reorderMessage = document.getElementById('reorderMessage');
 
 function element(tag, className, label) {
   const node = document.createElement(tag);
@@ -60,6 +65,12 @@ async function waitForPlayerState(tab, expected) {
 
 function createRow(tab) {
   const item = element('li', 'media-tab');
+  item.dataset.tabId = tab.id;
+  const handle = element('button', 'drag-handle');
+  handle.type = 'button';
+  handle.draggable = true;
+  handle.title = 'Drag to reorder, or use the Up and Down arrows';
+  handle.setAttribute('aria-describedby', 'reorderHelp');
   const icon = element('div', 'tab-icon');
   icon.setAttribute('aria-hidden', 'true');
   const initial = element('span', 'tab-icon-initial');
@@ -88,7 +99,7 @@ function createRow(tab) {
   feedback.hidden = true;
   previous.type = playback.type = next.type = shuffle.type = pip.type = open.type = enable.type = 'button';
 
-  const row = { item, icon, initial, favicon, title, service, status, previous, playback, next, shuffle, pip, open, enable, feedback, tab, pending: false, actionRevision: 0 };
+  const row = { item, handle, icon, initial, favicon, title, service, status, previous, playback, next, shuffle, pip, open, enable, feedback, tab, pending: false, actionRevision: 0 };
 
   function clearFeedback() {
     row.unconfirmed = null;
@@ -181,13 +192,30 @@ function createRow(tab) {
     }
   });
 
+  handle.addEventListener('dragstart', event => {
+    draggedRow = row;
+    item.classList.add('is-dragging');
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', String(tab.id));
+  });
+  handle.addEventListener('dragend', endDrag);
+  handle.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    const after = event.key === 'ArrowDown';
+    const neighbor = after ? item.nextElementSibling : item.previousElementSibling;
+    if (!neighbor) return;
+    moveRow(row, neighbor, after);
+    handle.focus();
+  });
+
   details.append(service, status);
   info.append(title, details);
   transport.append(previous, playback, next, shuffle);
   utilities.append(pip, open);
   actions.append(transport, enable, utilities);
   icon.append(initial, favicon);
-  item.append(icon, info, actions, feedback);
+  item.append(handle, icon, info, actions, feedback);
   return row;
 }
 
@@ -213,6 +241,7 @@ function updateRow(row, tab) {
   }
   row.title.textContent = tab.title;
   row.title.title = tab.title;
+  row.handle.setAttribute('aria-label', 'Reorder ' + tab.title);
   let state = tab.isPlaying === true ? 'Playing' : tab.isPlaying === false ? 'Paused' : 'State unavailable';
   if (tab.audibleOnly) state = tab.accessPattern ? 'Audio detected' : 'Player unavailable';
   row.service.textContent = tab.service;
@@ -252,21 +281,110 @@ function updateRow(row, tab) {
   row.open.setAttribute('aria-label', 'Open tab for ' + tab.title);
 }
 
-function sortMediaRows() {
-  if (mediaList.matches(':hover') || mediaList.contains(document.activeElement)) return;
+function matchOrder(visible) {
+  const remaining = new Map(visible.map(row => [row.tab.id, row]));
+  const matches = rowOrder.map(entry => {
+    const row = remaining.get(entry.id);
+    if (!row || row.tab.orderPage !== entry.page) return null;
+    remaining.delete(entry.id);
+    return row;
+  });
 
-  // Keep the current order within each group and move only rows that need to move.
-  const items = Array.from(mediaList.children);
-  const isPlaying = item => item.dataset.playback === 'playing';
-  const sorted = items.filter(isPlaying).concat(items.filter(item => !isPlaying(item)));
-  for (const [index, item] of sorted.entries()) {
+  // Browser tab IDs can change when tabs are restored. Match by page only
+  // after exact ID and page matches have reserved their slots.
+  for (const [index, entry] of rowOrder.entries()) {
+    if (matches[index]) continue;
+    const row = [...remaining.values()].find(candidate => candidate.tab.orderPage === entry.page);
+    if (row) {
+      matches[index] = row;
+      remaining.delete(row.tab.id);
+    }
+  }
+  return { matches, remaining };
+}
+
+function visibleRows() {
+  return Array.from(mediaList.children, item => rows.get(Number(item.dataset.tabId)));
+}
+
+function applyRowOrder() {
+  if (draggedRow) return;
+  const { matches, remaining } = matchOrder(visibleRows());
+  const ordered = [...matches.filter(Boolean), ...remaining.values()];
+  for (const [index, { item }] of ordered.entries()) {
     const current = mediaList.children[index];
     if (current !== item) mediaList.insertBefore(item, current);
   }
 }
 
-mediaList.addEventListener('pointerleave', sortMediaRows);
-mediaList.addEventListener('focusout', () => queueMicrotask(sortMediaRows));
+function moveRow(row, target, after) {
+  const before = visibleRows();
+  const targetRow = rows.get(Number(target.dataset.tabId));
+  const from = before.indexOf(row);
+  if (from === -1 || !before.includes(targetRow) || targetRow === row) return;
+
+  const reordered = before.filter(candidate => candidate !== row);
+  const position = reordered.indexOf(targetRow) + Number(after);
+  if (from === position) return;
+  reordered.splice(position, 0, row);
+
+  // Keep the saved slots for tabs that temporarily disappear from the media list.
+  const { matches, remaining } = matchOrder(before);
+  const entryFor = ({ tab }) => ({ id: tab.id, page: tab.orderPage });
+  let index = 0;
+  rowOrder = [
+    ...rowOrder.map((entry, slot) => matches[slot] ? entryFor(reordered[index++]) : entry),
+    ...Array.from(remaining, () => entryFor(reordered[index++]))
+  ];
+  applyRowOrder();
+  reorderMessage.textContent = row.tab.title + ' moved to position ' + (position + 1) + ' of ' + before.length + '.';
+  chrome.storage.local.set({ mediaTabOrder: rowOrder }).catch(() => {
+    reorderMessage.textContent += ' This order could not be saved.';
+  });
+}
+
+function clearDropTarget() {
+  dropTarget?.item.classList.remove('drop-before', 'drop-after');
+  dropTarget = null;
+}
+
+function endDrag() {
+  clearDropTarget();
+  draggedRow?.item.classList.remove('is-dragging');
+  draggedRow = null;
+  applyRowOrder();
+}
+
+mediaList.addEventListener('dragover', event => {
+  if (!draggedRow) return;
+  const item = event.target.closest('.media-tab');
+  if (!item || item === draggedRow.item) {
+    clearDropTarget();
+    return;
+  }
+
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  const bounds = item.getBoundingClientRect();
+  const after = event.clientY > bounds.top + bounds.height / 2;
+  if (dropTarget?.item === item && dropTarget.after === after) return;
+  clearDropTarget();
+  item.classList.add(after ? 'drop-after' : 'drop-before');
+  dropTarget = { item, after };
+});
+
+mediaList.addEventListener('dragleave', event => {
+  if (!mediaList.contains(event.relatedTarget)) clearDropTarget();
+});
+
+mediaList.addEventListener('drop', event => {
+  if (!draggedRow || !dropTarget) return;
+  event.preventDefault();
+  const row = draggedRow;
+  const { item, after } = dropTarget;
+  endDrag();
+  moveRow(row, item, after);
+});
 
 async function refreshMediaRow(row, expected, trackChanged = false) {
   const { id, domain } = row.tab;
@@ -276,7 +394,6 @@ async function refreshMediaRow(row, expected, trackChanged = false) {
     const tab = await chrome.runtime.sendMessage({ action: 'getMediaRow', tabId: id, domain });
     if (!isCurrent() || tab?.id !== id || tab.domain !== domain) return null;
     updateRow(row, tab);
-    sortMediaRows();
     return tab;
   };
 
@@ -322,7 +439,7 @@ async function refreshMediaTabs() {
         rows.delete(id);
       }
     }
-    sortMediaRows();
+    applyRowOrder();
     setMessage(mediaMessage, rows.size ? '' : 'Start playback in a browser tab to see it here.');
   } catch {
     setMessage(mediaMessage, 'Could not refresh media tabs.');
@@ -402,7 +519,12 @@ chrome.permissions.onRemoved.addListener(() => {
   refreshMediaTabs();
 });
 
-refreshMediaTabs();
+chrome.storage.local.get('mediaTabOrder').then(({ mediaTabOrder }) => {
+  if (Array.isArray(mediaTabOrder)) {
+    rowOrder = mediaTabOrder.filter(entry => Number.isInteger(entry?.id) && typeof entry.page === 'string');
+  }
+}).catch(() => {}).finally(refreshMediaTabs);
+
 setupSiteAccess();
 loadShortcuts();
 setInterval(refreshMediaTabs, 5000);
